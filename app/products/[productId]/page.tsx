@@ -156,8 +156,9 @@ export default function ProductDetailPage({
                 <tr key={r.mallId} className="border-b last:border-b-0">
                   <td className="py-2 pl-2 font-medium">
                     <Link
-                      href={`/malls/${r.mallId}${qs.toString() ? `?${qs.toString()}` : ""}`}
+                      href={`/products/${encodeURIComponent(productId)}/malls/${r.mallId}${qs.toString() ? `?${qs.toString()}` : ""}`}
                       className="text-blue-600 hover:underline"
+                      title="이 쇼핑몰의 일자별 판매 보기"
                     >
                       {r.mallName}
                     </Link>

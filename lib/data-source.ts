@@ -542,11 +542,23 @@ function aggregateByDate(
   return map;
 }
 
-/** 날짜순(오름차순) 일자별 매출. */
-export function getDailyBreakdown(query: BaseQuery): DailyRow[] {
-  const current = aggregateByDate(filterSales(query));
+/** 날짜순(오름차순) 일자별 매출. productId/mallId 를 주면 해당 상품·몰만 집계. */
+export function getDailyBreakdown(
+  query: BaseQuery & { productId?: string; mallId?: string },
+): DailyRow[] {
+  const productId = query.productId?.trim() || "";
+  const mallId = query.mallId?.trim() || "";
+  const narrow = (sales: Sale[]) =>
+    productId || mallId
+      ? sales.filter(
+          (s) =>
+            (!productId || s.productId === productId) &&
+            (!mallId || s.mallId === mallId),
+        )
+      : sales;
+  const current = aggregateByDate(narrow(filterSales(query)));
   const yoyPrev = aggregateByDate(
-    filterSales({ ...query, ...previousPeriodYoY(query) }),
+    narrow(filterSales({ ...query, ...previousPeriodYoY(query) })),
   );
 
   return [...current.entries()]

@@ -7,6 +7,8 @@ interface DailySalesTableProps {
   rows: DailyRow[];
   /** 현재 사이트/카테고리 필터를 담은 querystring (from·to 제외). 상품 상세 링크에 이어붙인다. */
   linkParams?: string;
+  /** false 면 매출 금액을 "그날 판매 상품" 페이지로 링크하지 않는다. */
+  dayLinks?: boolean;
 }
 
 const WEEKDAY = ["일", "월", "화", "수", "목", "금", "토"] as const;
@@ -37,7 +39,11 @@ function GrowthCell({ percent }: { percent: number | null }) {
   );
 }
 
-export function DailySalesTable({ rows, linkParams }: DailySalesTableProps) {
+export function DailySalesTable({
+  rows,
+  linkParams,
+  dayLinks = true,
+}: DailySalesTableProps) {
   // 최신 날짜가 위로 오도록. 차트는 시간순(왼→오른쪽)이 자연스럽고,
   // 표는 "오늘 것부터" 훑어보는 용도라 방향이 반대다.
   const sorted = [...rows].sort((a, b) => b.date.localeCompare(a.date));
@@ -80,7 +86,7 @@ export function DailySalesTable({ rows, linkParams }: DailySalesTableProps) {
                   {WEEKDAY[wd]}
                 </td>
                 <td className="py-2 text-right tabular-nums">
-                  {r.orders > 0 ? (
+                  {dayLinks && r.orders > 0 ? (
                     <Link
                       href={`/products?${linkParams ? `${linkParams}&` : ""}from=${r.date}&to=${r.date}&all=1`}
                       className="text-blue-600 hover:underline"

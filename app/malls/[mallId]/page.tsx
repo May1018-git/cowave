@@ -144,7 +144,13 @@ export default function MallDetailPage({
                   className="max-w-[16rem] truncate py-2 font-medium"
                   title={r.product.name}
                 >
-                  {r.product.name}
+                  <Link
+                    href={`/products/${encodeURIComponent(r.product.id)}/malls/${params.mallId}${qs.toString() ? `?${qs.toString()}` : ""}`}
+                    title="이 상품의 일자별 판매 보기"
+                    className="text-blue-600 hover:underline"
+                  >
+                    {r.product.name}
+                  </Link>
                 </td>
                 <td className="py-2 text-xs text-gray-500">
                   {getCategoryPath(r.product.categoryCode).join(" › ")}
