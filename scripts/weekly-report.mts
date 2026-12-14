@@ -137,9 +137,9 @@ for (const cat of CATS) {
   console.log(`\n### 쇼핑몰`);
   for (const m of deadMalls.slice(0, 3)) {
     // 쿠팡은 2025년 하반기 에누리 입점 계약이 종료돼 매출이 전면 0으로
-    // 잡힌다(전년 대비 수치가 크게 벌어지는 주 원인). 다른 몰의 매출 소멸과
+    // 잡힌다(전년 대비 수치가 크게 벌어지는 주 원인). 다른 몰의 매출 0 전환과
     // 성격이 다르므로 구분해서 표기한다.
-    const reason = m.mallId === COUPANG_MALL_ID ? "계약종료" : "매출 소멸";
+    const reason = m.mallId === COUPANG_MALL_ID ? "계약종료" : "판매 없음";
     console.log(
       `- ${m.mallName}: 0원 / YoY -100% (${fmtDelta(-m.grossAmount)}) ▶ ${reason}`,
     );
@@ -201,7 +201,7 @@ for (const cat of CATS) {
     .filter((p) => !curIds.has(p.product.id) && p.grossAmount >= 백만)
     .slice(0, 5);
   if (gone.length > 0) {
-    console.log(`\n### 상품 이슈 — 올해 매출 소멸 (전년 1백만↑)`);
+    console.log(`\n### 상품 이슈 — 전년 매출 있었으나 올해 판매 없음 (전년 1백만↑)`);
     for (const p of gone) {
       console.log(
         `- ${p.product.name}${p.product.manufacturer ? ` [${p.product.manufacturer}]` : ""}: 전년 ${fmtAmt(p.grossAmount)} → 0`,
